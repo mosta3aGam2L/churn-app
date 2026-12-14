@@ -1,34 +1,71 @@
-# Customer Churn Prediction
+<div align="center">
 
-Predicts which telecom customers are likely to leave, using Logistic Regression and a Streamlit web app.
+# 📉 Customer Churn Prediction
 
-## Results (20% test set)
+**Spot the telecom customers who are likely to leave, before they do.**
 
-| Metric | Score |
-|---|---|
-| Recall | 0.872 |
-| Precision | 0.626 |
-| F1 | 0.728 |
-| Accuracy | 0.816 |
-| ROC AUC | 0.912 |
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Open_App-0F766E?style=for-the-badge&logo=streamlit&logoColor=white)](https://churn-app1-prediction.streamlit.app)
 
-Logistic Regression was chosen for its high recall and easy interpretation. Random Forest and Gradient Boosting reach a higher ROC AUC but catch fewer churners at the default threshold (see the notebook).
+![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9.1-F7931E?logo=scikitlearn&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-3.0.5-150458?logo=pandas&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.68.0-FF4B4B?logo=streamlit&logoColor=white)
 
-## Project structure
+<img src="screenshot.png" alt="App screenshot" width="720">
 
+</div>
+
+---
+
+## 🎯 The Problem
+
+Losing a customer is costly. This project scores each customer by churn risk so a retention team knows **who to contact first** and **what to offer**.
+
+## ✨ Features
+
+- **Risk score** from 0 to 100 with a clear High or Low result
+- **What-if analysis** showing which changes could lower the score
+- **CSV report** download for each customer
+- **Guided form** with allowed ranges and help for every field
+
+## 📊 Results
+
+Logistic Regression on a held-out test set (20% of 6,589 customers):
+
+| Recall | Precision | F1 | Accuracy | ROC AUC |
+|:---:|:---:|:---:|:---:|:---:|
+| **87.2%** | 62.6% | 72.8% | 81.6% | 0.912 |
+
+### Model comparison
+
+| Model | Accuracy | Precision | Recall | F1 | ROC AUC |
+|---|:---:|:---:|:---:|:---:|:---:|
+| Naive Bayes | 0.807 | 0.620 | 0.821 | 0.707 | 0.886 |
+| **Logistic Regression** ✅ | 0.816 | 0.626 | **0.872** | 0.728 | 0.912 |
+| Random Forest | 0.847 | 0.714 | 0.773 | **0.742** | 0.924 |
+| Gradient Boosting | **0.862** | **0.812** | 0.668 | 0.733 | **0.930** |
+
+**Why Logistic Regression?** It catches the most churners at the default threshold and is easy to explain. The trade-off is more false alarms.
+
+## ⚙️ How It Works
+
+```mermaid
+flowchart LR
+    A[Raw data] --> B[Cleaning and feature engineering]
+    B --> C[Scaling and one-hot encoding]
+    C --> D[Logistic Regression]
+    D --> E[Saved pipeline]
+    E --> F[Streamlit app]
 ```
-app.py                  Streamlit app
-train.py                Trains and saves the model
-src/config.py           Paths and column lists
-src/preprocessing.py    Feature preparation shared by training and the app
-data/                   Dataset
-models/                 Saved model and metrics
-notebooks/              Exploration and model comparison
-```
 
-## Run locally
+- `Joined` customers are excluded because their outcome is unknown.
+- `Churn Category` and `Churn Reason` are removed to prevent **data leakage**.
+- Missing values are filled according to their meaning, for example no internet service.
+- The same preparation code is used in training and in the app.
 
-Requires Python 3.12 or newer.
+## 🚀 Run Locally
+
+Requires Python 3.12 or newer. Run these from the project folder:
 
 ```bash
 pip install -r requirements.txt
@@ -38,13 +75,24 @@ streamlit run app.py
 
 The notebook also needs `pip install jupyter matplotlib seaborn`.
 
-## Data
+## 📁 Project Structure
 
-Telecom Customer Churn dataset (7,043 customers, California). Only customers marked `Stayed` or `Churned` are used; `Joined` customers are excluded. `Churn Category` and `Churn Reason` are removed to avoid data leakage.
+```text
+├── app.py                  Streamlit app
+├── train.py                Trains and saves the model
+├── src/
+│   ├── config.py           Paths and column lists
+│   └── preprocessing.py    Feature preparation
+├── data/                   Dataset
+├── models/                 Saved model and metrics
+├── notebooks/              Analysis and model comparison
+└── requirements.txt
+```
 
-## Limitations
+## ⚠️ Limitations
 
-- The data is a single snapshot, so the model does not say when a customer will leave.
-- Billing totals and tenure are measured at the time of the snapshot; check this before real business use.
-- The risk score is not a calibrated probability (`class_weight="balanced"`).
-- `Monthly Charge` contains some negative values that need checking at the source.
+- The data is a single snapshot, so the model does not predict **when** a customer will leave.
+- Tenure and billing totals need a timing check before real business use.
+- The score ranks risk. It is not a calibrated probability.
+- What-if results show model behaviour, not proven cause and effect.
+- Some `Monthly Charge` values are negative and need checking at the source.
