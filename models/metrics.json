@@ -1,0 +1,7 @@
+{
+  "accuracy": 0.816,
+  "precision": 0.626,
+  "recall": 0.872,
+  "f1": 0.728,
+  "roc_auc": 0.912
+}
