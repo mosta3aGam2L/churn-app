@@ -11,15 +11,27 @@
 ![pandas](https://img.shields.io/badge/pandas-3.0.5-150458?logo=pandas&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.68.0-FF4B4B?logo=streamlit&logoColor=white)
 
+### 🔗 Live app: [churn-app1-prediction.streamlit.app](https://churn-app1-prediction.streamlit.app)
+
 <img src="screenshot.png" alt="App screenshot" width="720">
 
 </div>
 
 ---
 
+## 📑 Contents
+
+[The Problem](#-the-problem) · [Try It](#-try-it-in-30-seconds) · [Features](#-features) · [Results](#-results) · [How It Works](#-how-it-works) · [Tech Stack](#-tech-stack) · [Run Locally](#-run-locally) · [Limitations](#️-limitations)
+
 ## 🎯 The Problem
 
 Losing a customer is costly. This project scores each customer by churn risk so a retention team knows **who to contact first** and **what to offer**.
+
+## 🕹️ Try It in 30 Seconds
+
+1. Open the [live app](https://churn-app1-prediction.streamlit.app).
+2. Keep the default values and click **Predict**. The score is **84 / 100** (high risk).
+3. Go to **Billing**, change **Contract** to **Two Year**, and click **Predict** again. The score drops to **31 / 100** (low risk).
 
 ## ✨ Features
 
@@ -62,6 +74,16 @@ flowchart LR
 - `Churn Category` and `Churn Reason` are removed to prevent **data leakage**.
 - Missing values are filled according to their meaning, for example no internet service.
 - The same preparation code is used in training and in the app.
+
+## 🧰 Tech Stack
+
+| Layer | Tools |
+|---|---|
+| Data | pandas, NumPy |
+| Modelling | scikit-learn (pipeline, Logistic Regression) |
+| Analysis | Jupyter, Matplotlib, Seaborn |
+| App | Streamlit |
+| Hosting | Streamlit Community Cloud |
 
 ## 🚀 Run Locally
 
